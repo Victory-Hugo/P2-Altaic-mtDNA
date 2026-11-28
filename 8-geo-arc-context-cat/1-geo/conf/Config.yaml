@@ -1,0 +1,74 @@
+# =====================================================================
+# Haplogroup geographic-attribute assignment pipeline — configuration file
+# Assigns a geographic category to each mtDNA haplogroup based on two
+# sample datasets and their geographic distributions.
+# All paths support absolute paths or paths relative to project.base_dir.
+# =====================================================================
+
+project:
+  base_dir: "/path/to/project/8-geo-arc-context-cat/1-geo"   # project root directory
+
+# --------------------------------------------------------------------- #
+# Directory structure: relative paths default to project.base_dir       #
+# --------------------------------------------------------------------- #
+paths:
+  meta_dir: "meta"                          # metadata and input file directory
+  python_dir: "python"                      # Python module directory
+  helper_dir: "script"                      # shell helper script directory
+  temp_dir: "temp"                          # temporary directory root
+  log_dir: "log"                            # log directory
+  output_dir: "output"                      # output root directory
+  output_step1_table: "output/1-merge_assign_geo/1-table"      # step 1 table output
+  output_step1_report: "output/1-merge_assign_geo/3-report"    # step 1 report output
+  temp_step1: "temp/1-merge_assign_geo"                        # step 1 temp directory
+  output_step2_table: "output/2-haplogroup_frequency/1-table"  # step 2 table output
+  output_step2_report: "output/2-haplogroup_frequency/3-report" # step 2 report output
+  temp_step2: "temp/2-haplogroup_frequency"                    # step 2 temp directory
+  output_step3_table: "output/3-haplogroup_geo_influence/1-table"   # step 3 table output
+  output_step3_figure: "output/3-haplogroup_geo_influence/2-figure" # step 3 figure output
+  output_step3_report: "output/3-haplogroup_geo_influence/3-report" # step 3 report output
+  temp_step3: "temp/3-haplogroup_geo_influence"                     # step 3 temp directory
+  output_step4_table: "output/4-haplogroup_geo_correlation/1-table"   # step 4 table output
+  output_step4_figure: "output/4-haplogroup_geo_correlation/2-figure" # step 4 figure output
+  output_step4_report: "output/4-haplogroup_geo_correlation/3-report" # step 4 report output
+  merged_samples_tsv: "output/1-merge_assign_geo/1-table/merged_samples_with_geo.tsv" # step 1-1 merged sample table
+  haplogroup_primary_geo: "output/2-haplogroup_frequency/1-table/haplogroup_primary_geo.tsv" # haplogroup primary geographic category table
+  color_tsv: "conf/color.tsv"                                       # geographic category color table
+  src_dir: "src"                                                     # R script directory
+  tif_dem: "/path/to/maps/<GLOBAL_ELEVATION_DEM>.tif"          # global elevation DEM (external)
+  shp_province: "/path/to/maps/<PROVINCE_POLYGON_SHAPEFILE>.shp" # province polygon shapefile
+  shp_dashline: "/path/to/maps/<BOUNDARY_LINE_SHAPEFILE>.shp"  # boundary line shapefile
+  altaic_excel: "meta/<MOTIF_MTDNA_DATA>.xlsx"                 # mitochondrial DNA data
+  mofang_excel: "meta/<REFERENCE_FREQUENCY_DATA>.xlsx"         # reference frequency data
+  province_table: "meta/<PROVINCE_CLASSIFICATION_TABLE>.tsv"   # province classification table
+  phylotree_json: "meta/phylotree_index_withacc_v17.2.json"    # phylogenetic tree index
+
+# --------------------------------------------------------------------- #
+# Tool paths: centralized management of interpreters and environments   #
+# --------------------------------------------------------------------- #
+tools:
+  conda_bin: "/path/to/conda/condabin/conda"              # conda executable
+  python_env_name: "project_env"                               # conda environment name
+  python_bin: "/path/to/conda/envs/project_env/bin/python3"   # Python interpreter
+  rscript_bin: "/usr/bin/Rscript"                         # system Rscript
+
+# --------------------------------------------------------------------- #
+# Runtime parameters                                                     #
+# --------------------------------------------------------------------- #
+runtime:
+  altaic_sheet: "<MTDNA_WORKSHEET_NAME>"     # worksheet name in the mtDNA workbook
+  mofang_sheet: "<REFERENCE_WORKSHEET_NAME>" # worksheet name in the reference frequency workbook
+  min_sample_count: "<MIN_SAMPLE_COUNT>"     # minimum sample count threshold for haplogroup frequency statistics
+  include_descendants: true                  # whether to include descendant haplogroups when computing frequencies
+  min_geo_samples_for_primary: "<MIN_GEO_SAMPLE_COUNT>" # minimum sample count for geographic categories used in primary classification
+  min_population_size: "<MIN_POPULATION_SIZE>"          # step 3: minimum sample size for population influence analysis
+  altaic_new_sample_col: "<NEW_SAMPLE_FLAG_COLUMN>"     # step 3: column name identifying new samples
+  altaic_new_sample_val: "<NEW_SAMPLE_FLAG_VALUE>"      # step 3: identifier value for new samples
+  dem_aggregate_fact: "<DEM_AGGREGATION_FACTOR>"        # DEM downsampling factor
+  china_xmin: "<MAP_XMIN>"                              # map display western longitude boundary
+  china_xmax: "<MAP_XMAX>"                              # map display eastern longitude boundary
+  china_ymin: "<MAP_YMIN>"                              # map display southern latitude boundary
+  china_ymax: "<MAP_YMAX>"                              # map display northern latitude boundary
+  pie_size_min: "<PIE_SIZE_MIN>"                        # minimum pie chart radius
+  pie_size_max: "<PIE_SIZE_MAX>"                        # maximum pie chart radius
+  overwrite: true                            # whether to overwrite existing output

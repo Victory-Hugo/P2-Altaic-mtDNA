@@ -1,0 +1,50 @@
+# =====================================================================
+# Altaic-speaking populations haplogroup pairwise frequency comparison — configuration file
+# All paths support absolute or relative paths (relative to project.base_dir)
+# =====================================================================
+
+project:
+  base_dir: "/path/to/project/9-pairewise-haplgroup-compare"   # project root directory
+  name: "haplogroup_pairwise_comparison"
+
+# --------------------------------------------------------------------- #
+# Input file paths                                                       #
+# --------------------------------------------------------------------- #
+inputs:
+  excel_file: "data/mtDNA_Altaic.xlsx"               # mtDNA data Excel file
+  excel_sheet: "Modern_mtDNA_Summary"                # target sheet name
+  new_sample_col: "New_Sample_This_Study"            # new sample marker column
+  new_sample_val: "YES"                              # new sample marker value
+  province_tsv: "meta/province_classification.tsv"  # province North-South classification table
+  color_tsv: "conf/color.tsv"                        # haplogroup color scheme table
+  phylotree_json: "meta/phylotree_index_withacc_v17.2.json"  # phylogenetic tree index
+
+# --------------------------------------------------------------------- #
+# Directory structure: relative paths default to relative to project.base_dir
+# --------------------------------------------------------------------- #
+paths:
+  python_dir: "python"
+  script_dir: "script"
+  data_dir: "data"
+  meta_dir: "meta"
+  temp_dir: "temp"
+  output_dir: "output"
+  temp_step1: "temp/1-haplogroup_comparison"
+  output_step1_table: "output/1-haplogroup_comparison/1-table"
+  output_step1_figure: "output/1-haplogroup_comparison/2-figure"
+  output_step1_figure_clade: "output/1-haplogroup_comparison/2-figure/clade"
+
+# --------------------------------------------------------------------- #
+# Tool paths: centralized management of interpreters, binaries, and environments
+# --------------------------------------------------------------------- #
+tools:
+  conda_bin: "/path/to/conda/bin/conda"              # conda executable path
+  python_env_name: "BigLin"                          # conda environment name
+  rscript_bin: "Rscript"                             # system-level R interpreter
+
+# --------------------------------------------------------------------- #
+# Runtime parameters                                                     #
+# --------------------------------------------------------------------- #
+runtime:
+  overwrite: true    # whether to overwrite existing output
+  top_n: 20          # top N haplogroups with largest differences to retain per group

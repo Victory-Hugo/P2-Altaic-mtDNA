@@ -1,0 +1,168 @@
+# =====================================================================
+# AMOVA Analysis Scenario Configuration
+# All scenarios share the same grouping file input/group_master.tsv
+# pop_col is fixed as Population_Province (small-level population)
+# group_col specifies the large-group column; subset_col/subset_vals are used for subset filtering
+# =====================================================================
+#
+# Field descriptions:
+#   name        - Unique scenario identifier (used for output file naming)
+#   label       - Human-readable scenario description (used in Markdown tables)
+#   group_file  - Grouping file path (relative to base_dir)
+#   id_col      - Sample ID column name in the grouping file
+#   pop_col     - Population (small-level) column name in the grouping file
+#   group_col   - Large-group (super-grouping) column name in the grouping file; null = 2-level AMOVA (no super-grouping)
+#   subset_col  - Column name for subset filtering; null = no filtering
+#   subset_vals - List of subset values to retain (used with subset_col); null = retain all
+# =====================================================================
+
+scenarios:
+  # ── All samples analysis ─────────────────────────────────────────────────
+  - name: "all_pops"
+    label: "All Populations"
+    group_file: "input/group_master.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: null
+    subset_col: null
+    subset_vals: null
+
+  # ── Ethnic group analysis ─────────────────────────────────────────────────
+  - name: "ethnic_groups"
+    label: "Ethnic population groups"
+    group_file: "input/group_master.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: "Population"
+    subset_col: null
+    subset_vals: null
+
+  # ── Qinling-Huaihe line north-south grouping ───────────────────────────────────────────────
+  - name: "qinling_south_north"
+    label: "South of the Huai River–Qinling Mountain line versus north of the Huai River–Qinling Mountain line"
+    group_file: "input/group_master.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: "South_North_Qinling"
+    subset_col: null
+    subset_vals: null
+
+  # ── Administrative province grouping ─────────────────────────────────────────────────
+  - name: "admin_province"
+    label: "Administrative province"
+    group_file: "input/group_master.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: "Province"
+    subset_col: null
+    subset_vals: null
+
+  # ── Three-step topography grouping ─────────────────────────────────────────────────
+  - name: "three_step_topo"
+    label: "Three-step topography"
+    group_file: "input/group_master.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: "Three_Step_Topo"
+    subset_col: null
+    subset_vals: null
+
+  # ── Yangtze River north-south grouping ─────────────────────────────────────────────────
+  - name: "yangtze_south_north"
+    label: "South of Yangtze River versus north of Yangtze River"
+    group_file: "input/group_master.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: "South_North_Yangtze"
+    subset_col: null
+    subset_vals: null
+
+  # ── Manchu - all ──────────────────────────────────────────────────
+  - name: "all_manchu"
+    label: "All Manchu population"
+    group_file: "input/group_master.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: null
+    subset_col: "Population"
+    subset_vals: ["Manchu"]
+
+  # ── Manchu - Qinling-Huaihe line north-south ────────────────────────────────────────────
+  - name: "manchu_qinling"
+    label: "South of Huai River–Qinling Mountain line versus north of Huai River–Qinling Mountain line (Manchu population)"
+    group_file: "input/group_master.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: "South_North_Qinling"
+    subset_col: "Population"
+    subset_vals: ["Manchu"]
+
+  # ── Manchu - Yangtze River north-south ──────────────────────────────────────────────
+  - name: "manchu_yangtze"
+    label: "South of Yangtze River versus north of Yangtze River (Manchu population)"
+    group_file: "input/group_master.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: "South_North_Yangtze"
+    subset_col: "Population"
+    subset_vals: ["Manchu"]
+
+  # ── Mongolian - all ────────────────────────────────────────────────
+  - name: "all_mongolian"
+    label: "All Mongolian population"
+    group_file: "input/group_master.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: null
+    subset_col: "Population"
+    subset_vals: ["Mongolian"]
+
+  # ── Manchu - latitude 34°N (= Qinling-Huaihe line latitude) ──────────────────────────────
+  - name: "manchu_lat34N"
+    label: "Manchu north–south at 34°N latitude threshold"
+    group_file: "input/group_master_extended.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: "Lat_Group_34N"
+    subset_col: "Population"
+    subset_vals: ["Manchu"]
+
+  # ── Manchu - latitude 30°N (= Yangtze River latitude) ────────────────────────────────
+  - name: "manchu_lat30N"
+    label: "Manchu north–south at 30°N latitude threshold"
+    group_file: "input/group_master_extended.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: "Lat_Group_30N"
+    subset_col: "Population"
+    subset_vals: ["Manchu"]
+
+  # ── Manchu - latitude 36°N ──────────────────────────────────────────────
+  - name: "manchu_lat36N"
+    label: "Manchu north–south at 36°N latitude threshold"
+    group_file: "input/group_master_extended.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: "Lat_Group_36N"
+    subset_col: "Population"
+    subset_vals: ["Manchu"]
+
+  # ── Manchu - three eco-regions ────────────────────────────────────────────────
+  - name: "manchu_ecoregion3"
+    label: "Manchu by three eco-regions (Northeast/NorthChina/South)"
+    group_file: "input/group_master_extended.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: "Eco_Region3"
+    subset_col: "Population"
+    subset_vals: ["Manchu"]
+
+  # ── Mongolian - three-step topography ────────────────────────────────────────────────
+  - name: "mongolian_three_step_topo"
+    label: "Mongolian by three-step topography"
+    group_file: "input/group_master.tsv"
+    id_col: "ID"
+    pop_col: "Population_Province"
+    group_col: "Three_Step_Topo"
+    subset_col: "Population"
+    subset_vals: ["Mongolian"]

@@ -1,0 +1,48 @@
+{
+  "project_name": "<PROJECT_NAME>",
+  "input_vcf": "data/<INPUT_MTDNA_VCF>.vcf.gz",
+  "sample_table": "meta/<GROUP_SAMPLE_TABLE>.tsv",
+  "sample_id_column": "ID",
+  "group_column": "Group",
+  "min_group_size": "<MIN_GROUP_SIZE>",
+  "contig_name": "<MTDNA_CONTIG_NAME>",
+  "sequence_length": "<MTDNA_SEQUENCE_LENGTH>",
+  "output_dir": "output/Population_Province",
+  "tmp_dir": "data/tmp/Population_Province",
+  "meta_dir": "meta/Population_Province",
+  "log_dir": "logs/Population_Province",
+  "metrics": {
+    "within_groups": [
+      "pi",
+      "theta_w",
+      "theta_s",
+      "tajima_d",
+      "haplotype_diversity"
+    ],
+    "between_groups": [
+      "dxy",
+      "hudson_fst"
+    ]
+  },
+  "windows": {
+    "enable": false,
+    "size": "<WINDOW_SIZE>",
+    "step": "<WINDOW_STEP>"
+  },
+  "resampling": {
+    "enable": true,
+    "sample_size_strategy": "resampling_downsample",
+    "resampling_downsample": "<RESAMPLING_DOWNSAMPLE_SIZE>",
+    "bootstrap_replicates": "<BOOTSTRAP_REPLICATES>",
+    "random_seed": "<RANDOM_SEED>",
+    "write_replicate_tables": true
+  },
+  "runtime": {
+    "python_bin": "/path/to/conda/envs/<ENV_NAME>/bin/python",
+    "n_threads": "<THREAD_COUNT>",
+    "overwrite_zarr": true,
+    "zarr_chunk_length": "<ZARR_CHUNK_LENGTH>",
+    "zarr_chunk_width": "<ZARR_CHUNK_WIDTH>",
+    "alt_number": "<ALT_NUMBER>"
+  }
+}

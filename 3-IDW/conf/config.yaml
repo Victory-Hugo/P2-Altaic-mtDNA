@@ -1,0 +1,148 @@
+# =====================================================================
+# Geospatial Interpolation Configuration File
+# Modify this file to control interpolation method, extent, colors, output, and all parameters
+# =====================================================================
+
+# --- Input Files ---
+basedir: "/path/to/external/data/"  # Base directory (relative to script directory); all paths are relative to this directory
+input:
+  list_file: "conf/input.list.txt"  # Input file list path (one TSV/CSV per line; absolute or relative paths accepted)
+  col_lat:   "Latitude"           # Latitude column name
+  col_lon:   "Longitude"          # Longitude column name
+  col_value: "Value"              # Value column name
+  separator: "\t"                 # Delimiter: "\t"=tab, ","=comma
+
+# --- Interpolation Method Parameters ---
+interpolation:
+  method: "both"      # "idw" | "kriging" | "both"
+
+  # IDW (Inverse Distance Weighting) parameters
+  idw:
+    power: 2          # Distance weighting exponent (typically 2)
+    radius: 360       #! Search radius (degrees); null=auto (data extent diagonal / 3)
+    min_points: 1     # Minimum number of neighboring points
+
+  # Kriging parameters
+  kriging:
+    fit_variogram: false  # true=auto-fit slope from experimental variogram; false=use manual psill below
+    model: "Lin"         # Variogram model: "Lin" (linear) | "Sph" (spherical) | "Exp" (exponential) | "Gau" (Gaussian)
+    nugget: 0            # Nugget effect (usually 0 for linear model)
+    psill: 1.0           # Initial slope value (used as initial value when fit_variogram=true)
+    # --- Experimental variogram calculation parameters (corresponding to Surfer variogram settings) ---
+    lag_dist: 1.1259     # Lag distance (degrees)
+    n_lags: 15           # Number of lags
+    direction: 0         # Direction (degrees, clockwise from north; 90° tolerance = omnidirectional)
+    tolerance: 90        # Direction tolerance (degrees)
+    # --- Cross-validation ---
+    cross_validate: true # true=run leave-one-out cross-validation and output statistics
+
+# --- Interpolation Extent ---
+extent:
+  auto: false          # true=infer extent automatically from data; false=use manual settings below
+  margin: 2            # Degrees to expand beyond data boundary in auto mode
+  # Manual settings (active when auto: false)
+  xmin: -180           #!  Minimum longitude
+  xmax: 180            #!  Maximum longitude
+  ymin: -90            #!  Minimum latitude
+  ymax: 90             #!  Maximum latitude
+  # Specify node counts (takes priority over top-level resolution; if not set, resolution is used)
+  grid_ncols: 900      # Number of nodes in X direction (corresponds to Surfer's X Nodes)
+  grid_nrows: 900      # Number of nodes in Y direction (corresponds to Surfer's Y Nodes)
+
+# --- Interpolation Resolution ---
+resolution: 0.1       # Grid resolution (degrees); smaller = finer detail, slower speed
+
+# --- Land/Ocean Masking ---
+masking:
+  land_only: true     # true=interpolate land only (clip ocean); false=full extent interpolation
+  shapefile: "download/world-country-boundaries/world-map-countries.shp"  # Relative to script directory
+
+# --- Basemap (TIF background layer) ---
+background:
+  enabled: true        # true=enable TIF basemap; false=no basemap
+  tif_file: "/path/to/maps/NE2_HR_LC_SR_W_DR.tif"  # Absolute path or relative to basedir
+  saturation: 0.6      # Saturation coefficient (1.0=original color, 0.0=grayscale, >1.0=enhanced)
+  downsample_factor: null  # null=auto (not exceeding PDF output resolution); integer=fixed downsample factor
+  interp_alpha: 0.8    # Interpolation layer opacity (0=fully transparent, 1=fully opaque)
+
+# --- Coordinate Reference System ---
+projection: "WGS84"   # "WGS84" (EPSG:4326) | "AEQD" (Azimuthal Equidistant projection, suitable for China)
+#? AEQD parameters (active when projection: "AEQD")
+aeqd:
+  lat0: 35            # Projection center latitude
+  lon0: 105           # Projection center longitude
+
+# --- Color Scheme and Plot Type ---
+colors:
+  # Plot type
+  plot_type: "contour"   # "contour"=filled contour map (Surfer style) | "raster"=pixel grid
+  n_levels: 12           # Number of filled contour levels (active when plot_type="contour")
+  show_contour_lines: false   # Whether to overlay contour lines on color bands
+  contour_color: "black"      # Contour line color
+  contour_linewidth: 0.2      # Contour line width
+  # Color palette
+  palette: null  # "viridis" | "plasma" | "magma" | "inferno" | "cividis"
+                      # or null (use custom field)
+  custom: ["#456fb1","#368cbb","#4fa8af","#69c3a5","#8ad0a4","#e6f598","#fdc877","#f88f52","#e55848","#bc2349","#a20643"]        # Custom color vector, e.g.: ["#313695","#4575b4","#ffffbf","#d73027","#a50026"]
+  reverse: false      # true=reverse color direction
+  n_colors: 256       # Number of gradient colors in raster mode
+  alpha: 0.5          # Interpolation layer opacity (0=fully transparent, 1=fully opaque)
+
+# --- Legend Style ---
+legend:
+  type: "colorbar"    # "colorbar"=continuous color strip
+  position: "right"   # "right" | "bottom"
+  breaks: 5           # Number of legend tick labels
+  digits: 2           # Decimal places in legend labels
+  bar_height: 2.4     # Vertical color bar height (cm)
+  bar_width: 0.25     # Vertical color bar width (cm)
+
+# --- Map Boundary Style ---
+boundary:
+  color:     "#d7dae0"        # Boundary line color (color name or hex)
+  linewidth: 0.00             # Boundary line width (mm)
+  linetype:  "solid"          # "solid" | "dashed" | "dotted" | "dotdash"
+  fill:      "transparent"    # Country fill color ("transparent"=transparent)
+  alpha:     0.5              # SHP layer overall opacity (0=fully transparent, 1=fully opaque)
+
+# --- View/Focus Extent (map display range, can differ from interpolation extent) ---
+view: #? Global view
+  use_custom: true   # false=use interpolation extent; true=use custom values below
+  xmin: -180
+  xmax: 180
+  ymin: -90
+  ymax: 90
+# view: #? China view
+#   use_custom: true   # false=use interpolation extent; true=use custom values below
+#   xmin: 50
+#   xmax: 155
+#   ymin: 0
+#   ymax: 80
+# --- Map Annotations ---
+labels:
+  title:    ""              # Map title (empty string=no title)
+  subtitle: ""              # Subtitle
+  legend:   "Value"         # Legend title
+  x_axis:   "Longitude"     # X-axis label
+  y_axis:   "Latitude"      # Y-axis label
+  show_points: true         # Whether to mark original data points on the map
+  point_color: "white"
+  point_size:  1.5
+  point_shape: 21           # R point shape (21=filled circle, with border color)
+
+# --- Font ---
+font:
+  family: "Arial"
+  path: "/home/username/.local/share/fonts/windows/arial.ttf"
+  size_title:  14
+  size_axis:   10
+  size_legend: 9
+
+# --- Output ---
+output:
+  dir:    "output"    # Output directory (relative to script directory)
+  batch_file: "batch-interpolation.pdf"  # Batch plotting PDF filename
+  width:  10          # PDF width (inches)
+  height: 7           # PDF height (inches)
+  dpi:    300         # Resolution (affects embedded raster elements)
+  prefix: ""          # Filename prefix (empty=use default name "kriging-interpolation.pdf" etc.)

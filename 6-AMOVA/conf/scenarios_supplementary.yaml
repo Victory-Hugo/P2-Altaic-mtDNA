@@ -1,0 +1,51 @@
+# Reviewer supplementary analysis scenarios
+# Manchu AMOVA scenarios based on latitude thresholds and eco-regions, for robustness testing
+# Output directory: output/3-reviewer-supplementary/1-amova/
+#
+# All scenarios:
+#   group_file : input/group_master_extended.tsv (includes added latitude/eco-region columns)
+#   pop_col    : Population_Province
+#   subset_col : Population
+#   subset_vals: [Manchu] (analyzes only Manchu populations)
+
+scenarios:
+
+  # ── Latitude 34°N (approximate Qinling-Huaihe line latitude) binary split ──────────────────────────────────────
+  - name: manchu_lat34N
+    label: "Manchu north–south at 34°N latitude threshold"
+    group_file: "input/group_master_extended.tsv"
+    id_col:     "ID"
+    pop_col:    "Population_Province"
+    group_col:  "Lat_Group_34N"
+    subset_col: "Population"
+    subset_vals: ["Manchu"]
+
+  # ── Latitude 30°N (approximate Yangtze River latitude) binary split ────────────────────────────────────────
+  - name: manchu_lat30N
+    label: "Manchu north–south at 30°N latitude threshold"
+    group_file: "input/group_master_extended.tsv"
+    id_col:     "ID"
+    pop_col:    "Population_Province"
+    group_col:  "Lat_Group_30N"
+    subset_col: "Population"
+    subset_vals: ["Manchu"]
+
+  # ── Latitude 36°N (north of the Yellow River basin) binary split ────────────────────────────────────────
+  - name: manchu_lat36N
+    label: "Manchu north–south at 36°N latitude threshold"
+    group_file: "input/group_master_extended.tsv"
+    id_col:     "ID"
+    pop_col:    "Population_Province"
+    group_col:  "Lat_Group_36N"
+    subset_col: "Population"
+    subset_vals: ["Manchu"]
+
+  # ── Three eco-regions (Northeast/NorthChina/South) ────────────────────────────────────────
+  - name: manchu_ecoregion3
+    label: "Manchu by three eco-regions (Northeast/NorthChina/South)"
+    group_file: "input/group_master_extended.tsv"
+    id_col:     "ID"
+    pop_col:    "Population_Province"
+    group_col:  "Eco_Region3"
+    subset_col: "Population"
+    subset_vals: ["Manchu"]

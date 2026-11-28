@@ -1,0 +1,41 @@
+# =====================================================================
+# AMOVA Pipeline — Configuration File
+# All paths support: absolute paths / relative paths (relative to project.base_dir)
+# =====================================================================
+
+project:
+  base_dir: "/path/to/amova/data"                              # Project root directory
+  input_vcf: "data/<INPUT_MTDNA_VCF>.vcf.gz"                    # Input VCF file
+  input_scenarios: "conf/scenarios.yaml"                       # Analysis scenario configuration file
+  contig_name: "<MTDNA_CONTIG_NAME>"                           # Chromosome name of mtDNA in VCF (PLINK encoding)
+
+# --------------------------------------------------------------------- #
+# Directory structure: relative paths default to relative to project.base_dir #
+# --------------------------------------------------------------------- #
+paths:
+  python_dir: "python"                                         # Python module directory
+  helper_dir: "script"                                         # Shell helper script directory
+  temp_dir: "temp"                                             # Temporary directory root
+  log_dir: "log"                                               # Log directory
+  output_dir: "output"                                         # Output root directory
+  output_step1_table: "output/1-parse_vcf/1-table"            # Step 1: VCF parsing output
+  temp_step1: "temp/1-parse_vcf"                               # Step 1 temporary directory
+  output_step2_table: "output/2-amova/1-table"                 # Step 2: AMOVA results output
+  output_step2_report: "output/2-amova/3-report"               # Step 2: Markdown report output
+
+# --------------------------------------------------------------------- #
+# Tool paths: centralized management of interpreters, binaries, and environments #
+# --------------------------------------------------------------------- #
+tools:
+  conda_bin: "/path/to/conda/condabin/conda"                   # conda executable
+  python_bin: "/path/to/conda/envs/<ENV_NAME>/bin/python3"     # Python interpreter
+
+# --------------------------------------------------------------------- #
+# Runtime parameters: thread count, thresholds, permutation count, etc. #
+# --------------------------------------------------------------------- #
+runtime:
+  min_pop_size: "<MIN_POP_SIZE>"          # Minimum population sample size (populations below this value are excluded)
+  permutation_n: "<PERMUTATION_COUNT>"    # Number of permutation tests
+  random_seed: "<RANDOM_SEED>"            # Random seed (ensures reproducibility)
+  n_jobs: "<THREAD_COUNT>"                # Number of parallel threads (speeds up permutation testing)
+  overwrite: true           # Whether to overwrite existing output
